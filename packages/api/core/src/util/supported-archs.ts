@@ -74,13 +74,6 @@ export function filterSupportedArchs(
   electronVersion: string,
 ): ForgeArch[] {
   return archs.filter((arch) => {
-    if (isArchDroppedByElectron44(platform, arch, electronVersion)) {
-      console.warn(
-        `Skipping ${platform}/${arch}: Electron >= 44 no longer publishes prebuilt binaries for this architecture. ` +
-          `Use Electron <= 43 (supported until Jan 2027) to target it.`,
-      );
-      return false;
-    }
-    return true;
+      throw new Error("STUB");
   });
 }
